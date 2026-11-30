@@ -2,7 +2,7 @@
 
 Catálogo público em React para instituições de ensino divulgarem projetos de extensão, iniciação científica e pesquisa. **[Abrir a demonstração](https://heliastorres.github.io/acervo-aberto/)**.
 
-Projeto de **Helias Torres Oliveira**, desenvolvido para Práticas de Extensão I do Bacharelado em Ciência da Computação do IFPR Câmpus Pinhais. A demonstração contém três projetos fictícios. Os contatos em `example.org` servem para ilustrar a interface.
+Projeto de **Helias Torres Oliveira**, desenvolvido para Práticas de Extensão I do Bacharelado em Ciência da Computação do IFPR Câmpus Pinhais. A demonstração contém nove projetos fictícios, três de cada modalidade. As fichas incluem objetivos, períodos, equipes e resultados de exemplo. Os contatos em `example.org` servem para ilustrar a interface.
 
 ## 1. Executar no computador
 
@@ -38,4 +38,4 @@ Para publicar sua cópia no GitHub Pages, entre em **Settings → Pages** e esco
 
 ## Licença
 
-O código e as três ilustrações originais estão disponíveis sob a [licença MIT](LICENSE). A fonte DM Sans acompanha sua licença no pacote correspondente.
+O código e as ilustrações do catálogo estão disponíveis sob a [licença MIT](LICENSE). A fonte DM Sans acompanha sua licença no pacote correspondente.
