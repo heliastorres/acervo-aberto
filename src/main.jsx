@@ -5,7 +5,6 @@ import './site.css';
 
 const catalogo = '#/acervo';
 const portalIfpr = 'https://ifpr.edu.br/pinhais/';
-const fonteFotoCampus = portalIfpr + 'primavera-traz-novas-cores-ao-campus-pinhais/';
 const urlProjeto = id => '#/projeto/' + encodeURIComponent(id);
 const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
 const modalidades = [...new Set(projetos.map(p => p.modalidade))];
@@ -43,17 +42,15 @@ function Cabecalho({ rota, projeto }) {
 }
 
 function Capa() {
-  return <section className="capa" aria-labelledby="titulo">
+  const exibirArte = !instituicao.demonstracao && Boolean(destaque);
+  return <section className={exibirArte ? 'capa capa-com-arte' : 'capa'} aria-labelledby="titulo">
     <div className="capa-texto">
       <h1 id="titulo">Catálogo de projetos</h1>
       <p>{instituicao.apresentacao}</p>
       <a className="botao-claro" href={catalogo}>Explorar acervo <Seta direcao="baixo" /></a>
       {destaque && <a className="link-destaque" href={urlProjeto(destaque.id)}>Em destaque: {destaque.titulo} <Seta /></a>}
     </div>
-    {instituicao.demonstracao ? <figure className="capa-arte campus">
-      <img src="./imagens/campus-pinhais.webp" width="768" height="1024" alt="Refeitório do Campus Pinhais com um canteiro em primeiro plano." fetchPriority="high" />
-      <figcaption><strong>IFPR Campus Pinhais</strong><a href={fonteFotoCampus}>Foto do portal do IFPR <Seta direcao="externa" /></a></figcaption>
-    </figure> : destaque && <figure className="capa-arte">
+    {exibirArte && <figure className="capa-arte">
       <img src={destaque.imagem} alt={destaque.textoAlternativo} fetchPriority="high" />
     </figure>}
   </section>;
