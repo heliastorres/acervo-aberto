@@ -40,4 +40,4 @@ Para publicar sua cópia no GitHub Pages, entre em **Settings → Pages** e esco
 
 O código e as ilustrações do catálogo estão disponíveis sob a [licença MIT](LICENSE). A fonte DM Sans acompanha sua licença no pacote correspondente.
 
-A marca e a faixa visual vêm do [portal do IFPR Campus Pinhais](https://ifpr.edu.br/pinhais/). A foto do refeitório vem da [notícia sobre a primavera no campus](https://ifpr.edu.br/pinhais/primavera-traz-novas-cores-ao-campus-pinhais/). Esses materiais institucionais são creditados ao IFPR e ficam fora da licença MIT do projeto.
+A marca e a faixa visual vêm do [portal do IFPR Campus Pinhais](https://ifpr.edu.br/pinhais/). Esses materiais institucionais são creditados ao IFPR e ficam fora da licença MIT do projeto.
