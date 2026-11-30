@@ -4,6 +4,8 @@ import { instituicao, projetos } from './acervo.js';
 import './site.css';
 
 const catalogo = '#/acervo';
+const portalIfpr = 'https://ifpr.edu.br/pinhais/';
+const fonteFotoCampus = portalIfpr + 'primavera-traz-novas-cores-ao-campus-pinhais/';
 const urlProjeto = id => '#/projeto/' + encodeURIComponent(id);
 const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
 const modalidades = [...new Set(projetos.map(p => p.modalidade))];
@@ -14,31 +16,46 @@ function Seta({ direcao = 'direita' }) {
   return <span aria-hidden="true" className="seta">{{ direita: '→', baixo: '↓', volta: '←', externa: '↗' }[direcao]}</span>;
 }
 
-function Cabecalho({ sobre }) {
+function Cabecalho({ rota, projeto }) {
   return <header id="/" className="topo">
     <div className="limite cabecalho">
-      <a className="marca" href="#/" aria-label={instituicao.nome + ', início'}><img src="./marca.svg" width="36" height="36" alt="" />{instituicao.nome}</a>
-      <nav aria-label="Principal">
-        <a className={'nav-link ' + (sobre ? '' : 'atual')} href={catalogo} aria-current={sobre ? undefined : 'location'}>Projetos</a>
-        <a className={'nav-link ' + (sobre ? 'atual' : '')} href="#/sobre" aria-current={sobre ? 'page' : undefined}>Sobre</a>
+      {instituicao.demonstracao && <a className="marca-ifpr" href={portalIfpr}>
+        <img src="./imagens/ifpr-pinhais.svg" width="235" height="54" alt="Site oficial do Instituto Federal do Paraná, Campus Pinhais" />
+      </a>}
+      <div className="identidade-acervo">
+        <a className="marca" href="#/">
+          {!instituicao.demonstracao && <img src="./marca.svg" width="36" height="36" alt="" />}
+          {instituicao.nome}
+        </a>
+        {instituicao.demonstracao && <span>Demonstração acadêmica · Site não oficial</span>}
+      </div>
+    </div>
+    <div className="barra-navegacao">
+      <nav className="limite" aria-label="Principal">
+        <a className="nav-link" href="#/" aria-current={rota === '#/' ? 'page' : undefined}>Início</a>
+        <a className="nav-link" href={catalogo} aria-current={rota === catalogo ? 'location' : projeto ? 'true' : undefined}>Projetos</a>
+        <a className="nav-link" href="#/sobre" aria-current={rota === '#/sobre' ? 'page' : undefined}>Sobre</a>
         <a className="botao-modelo" href={instituicao.repositorio}>Usar o modelo <Seta direcao="externa" /></a>
       </nav>
     </div>
+    {instituicao.demonstracao && projeto && <img className="faixa-ifpr" src="./imagens/faixa-ifpr.webp" width="1768" height="192" alt="" />}
   </header>;
 }
 
 function Capa() {
   return <section className="capa" aria-labelledby="titulo">
     <div className="capa-texto">
-      <span className="rotulo capa-rotulo"><i aria-hidden="true" /> Acervo acadêmico</span>
-      <h1 id="titulo">Catálogo de<br /><em>projetos.</em></h1>
+      <h1 id="titulo">Catálogo de projetos</h1>
       <p>{instituicao.apresentacao}</p>
       <a className="botao-claro" href={catalogo}>Explorar acervo <Seta direcao="baixo" /></a>
+      {destaque && <a className="link-destaque" href={urlProjeto(destaque.id)}>Em destaque: {destaque.titulo} <Seta /></a>}
     </div>
-    {destaque && <a className="capa-arte" href={urlProjeto(destaque.id)} aria-label={'Projeto em destaque: ' + destaque.titulo}>
+    {instituicao.demonstracao ? <figure className="capa-arte campus">
+      <img src="./imagens/campus-pinhais.webp" width="768" height="1024" alt="Refeitório do Campus Pinhais com um canteiro em primeiro plano." fetchPriority="high" />
+      <figcaption><strong>IFPR Campus Pinhais</strong><a href={fonteFotoCampus}>Foto do portal do IFPR <Seta direcao="externa" /></a></figcaption>
+    </figure> : destaque && <figure className="capa-arte">
       <img src={destaque.imagem} alt={destaque.textoAlternativo} fetchPriority="high" />
-      <div className="legenda-arte"><div><span className="rotulo">Projeto em destaque</span><strong>{destaque.titulo}</strong></div><span className="circulo"><Seta /></span></div>
-    </a>}
+    </figure>}
   </section>;
 }
 
@@ -138,7 +155,7 @@ function App() {
     }
     primeira.current = false;
   }, [rota, projeto, sobre, inicio]);
-  return <><a className="pular" href="#principal" onClick={e => { e.preventDefault(); main.current?.focus(); }}>Pular para o conteúdo</a><Cabecalho sobre={sobre} />
+  return <><a className="pular" href="#principal" onClick={e => { e.preventDefault(); main.current?.focus(); }}>Pular para o conteúdo</a><Cabecalho rota={rota} projeto={projeto} />
     <main id="principal" ref={main} tabIndex="-1" className="limite">
       {inicio ? <><Capa /><Catalogo filtros={filtros} definir={definir} /></> : projeto ? <Detalhe key={projeto.id} p={projeto} /> : sobre ? <Sobre /> : <div className="interna"><h1>Página não encontrada</h1><a className="botao" href={catalogo}>Voltar ao acervo</a></div>}
     </main>
